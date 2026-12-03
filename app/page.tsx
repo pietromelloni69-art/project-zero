@@ -1,24 +1,5 @@
 import Link from "next/link";
-import InsightsForm from "./insights-form";
-
-const sectors = [
-  "Finance",
-  "Sales",
-  "Marketing",
-  "Journalism",
-  "Events",
-  "Product",
-  "IT",
-  "Design",
-  "Policy & Public Affairs",
-  "Communications / PR",
-  "Research & Analytics",
-  "Resources & Data",
-  "HR",
-  "Legal",
-  "Education & Training",
-  "Entrepreneurship",
-];
+import CareerExplorer from "./career-explorer";
 
 const pillars = [
   {
@@ -106,54 +87,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Step 1: sectors */}
+      {/* The career explorer: a two-step form that leads to /results */}
       <section id="explore" className="bg-sand/60 px-6 py-24">
         <div className="mx-auto max-w-3xl">
-          <form>
-            <fieldset>
-              <legend className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-                Which sectors would you like to explore?
-              </legend>
-              <p className="mt-3 text-ink-soft">Pick as many as you like.</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                {sectors.map((sector) => (
-                  <label
-                    key={sector}
-                    className="cursor-pointer rounded-full border border-ink/25 bg-paper px-4 py-2 text-base transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-clay"
-                  >
-                    <input type="checkbox" name="sectors" value={sector} className="sr-only" />
-                    {sector}
-                  </label>
-                ))}
-              </div>
-              <label htmlFor="other-sector" className="mt-10 block text-lg">
-                Any other?
-              </label>
-              <input
-                id="other-sector"
-                name="other-sector"
-                type="text"
-                placeholder="Write another sector"
-                className="mt-2 w-full border-b-2 border-ink bg-transparent px-0 py-3 text-lg outline-none placeholder:text-stone focus:border-clay"
-              />
-            </fieldset>
-          </form>
-          <div className="mt-12 flex justify-end">
-            <a
-              href="#insights"
-              className="rounded-full bg-ink px-7 py-3 font-medium text-paper transition-colors hover:bg-ink-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
-            >
-              Continue →
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Step 2: insights */}
-      <section id="insights" className="px-6 py-24">
-        <div className="mx-auto max-w-3xl">
-          <InsightsForm />
-          <p className="mt-12 text-sm text-stone">
+          <CareerExplorer />
+          <p className="mt-16 text-sm text-stone">
             Curious who is behind this?{" "}
             <Link href="/about" className="underline underline-offset-4 hover:text-ink">
               Read about Project Zero
