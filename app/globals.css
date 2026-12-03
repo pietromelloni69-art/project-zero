@@ -89,7 +89,17 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+
+  /* Project Zero brand palette: use these (bg-ink, text-paper, ...) instead of hex codes. */
+  --color-ink: #101010;
+  --color-ink-soft: #3a3834;
+  --color-paper: #f4f0e8;
+  --color-sand: #ded8cc;
+  --color-stone: #69645a;
+  --color-mist: #b9b1a3;
+  --color-clay: #b5532f;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
 }
@@ -131,7 +141,12 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Anchor targets land below the sticky header. */
+section[id] {
+  scroll-margin-top: 4rem;
 }

@@ -25,10 +25,10 @@ export default function InsightsForm() {
 
   return (
     <div>
-      <h2 className="text-2xl font-medium sm:text-3xl">What insights would you like?</h2>
+      <h2 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">What insights would you like?</h2>
 
       <div className="mt-8 space-y-4">
-        <div className="border-b border-[#101010]/20 pb-4">
+        <div className="border-b border-ink/20 pb-4">
           <button
             type="button"
             aria-expanded={careerOpen}
@@ -48,7 +48,7 @@ export default function InsightsForm() {
                     value={level}
                     required
                     onChange={handleCareerChange}
-                    className="h-5 w-5 accent-[#101010]"
+                    className="h-5 w-5 accent-ink"
                   />
                   {level}
                 </label>
@@ -57,7 +57,7 @@ export default function InsightsForm() {
           )}
         </div>
 
-        <div className="border-b border-[#101010]/20 pb-4">
+        <div className="border-b border-ink/20 pb-4">
           <button
             type="button"
             aria-expanded={skillsOpen}
@@ -77,7 +77,7 @@ export default function InsightsForm() {
                     value={skillChoice}
                     required
                     onChange={handleSkillsChange}
-                    className="h-5 w-5 accent-[#101010]"
+                    className="h-5 w-5 accent-ink"
                   />
                   {skillChoice}
                 </label>
@@ -91,18 +91,22 @@ export default function InsightsForm() {
             type="checkbox"
             name="insights"
             value="Market trends"
-            className="h-5 w-5 accent-[#101010]"
+            className="h-5 w-5 accent-ink"
           />
           Market trends
         </label>
 
+        <hr className="border-ink/20" />
         <fieldset
           ref={mentorRef}
           tabIndex={-1}
-          className="space-y-3 border-t border-[#101010]/20 pt-4 outline-none"
+          className="space-y-3 outline-none"
         >
           <legend className="text-lg">
-            One-to-one mentor recommendations <span>(Premium)</span>
+            One-to-one mentor recommendations
+            <span className="ml-2 rounded-full bg-clay px-2 py-0.5 text-xs font-medium tracking-wide text-paper uppercase">
+              Premium
+            </span>
           </legend>
           <label className="flex items-center gap-3 text-lg">
             <input
@@ -110,7 +114,7 @@ export default function InsightsForm() {
               name="mentor-recommendations"
               value="Yes"
               required
-              className="h-5 w-5 accent-[#101010]"
+              className="h-5 w-5 accent-ink"
             />
             Yes
           </label>
@@ -120,7 +124,7 @@ export default function InsightsForm() {
               name="mentor-recommendations"
               value="No"
               required
-              className="h-5 w-5 accent-[#101010]"
+              className="h-5 w-5 accent-ink"
             />
             No
           </label>
